@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg-color: #323437;
+  --surface: transparent;
+  --surface-border: #444;
+  --primary: #e2b714;
+  --primary-hover: #d1a914;
+  --text-main: #d1d0c5;
+  --text-muted: #646669;
+  --text-correct: #d1d0c5;
+  --text-incorrect: #ca4754;
+  --glass-shadow: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Base Cards */
+.glass-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 16px;
+}
+
+/* Buttons */
+.btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  color: var(--text-main);
+}
+
+.btn-primary {
+  color: var(--bg-color);
+  background-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  color: var(--bg-color);
+}
+
+/* App Layout */
+.app-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 32px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Typing Area */
+.typing-container {
+  font-size: 32px;
+  line-height: 1.5;
+  position: relative;
+  outline: none;
+  user-select: none;
+  color: var(--text-muted);
+}
+
+.char {
+  position: relative;
+  transition: color 0.1s ease;
+}
+
+.char.correct {
+  color: var(--text-correct);
+}
+
+.char.incorrect {
+  color: var(--text-incorrect);
+  text-decoration: underline;
+  text-decoration-color: var(--text-incorrect);
+  text-decoration-thickness: 2px;
+}
+
+.char.untyped {
+  color: var(--text-muted);
+}
+
+/* Cursor */
+.caret {
+  position: absolute;
+  width: 3px;
+  height: 36px;
+  background-color: var(--primary);
+  animation: blink 1s step-end infinite;
+  transition: left 0.1s ease, top 0.1s ease;
+  border-radius: 2px;
+  z-index: 10;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Progress bar */
+.progress-bg {
+  width: 100%;
+  height: 4px;
+  background: var(--text-muted);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.2s ease;
+}
+
+/* Results Chart Layout */
+.chart-container {
+  width: 100%;
+  height: 250px;
+  margin-top: 20px;
+  position: relative;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
