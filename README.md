@@ -19,4 +19,4 @@ A professional, modular Typing Speed Tester desktop application built using Pyth
    ```bash
    python main.py
    ```
-          
+           
